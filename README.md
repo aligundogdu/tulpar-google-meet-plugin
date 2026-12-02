@@ -129,7 +129,8 @@ Then paste the **entire JSON key** into **Tulpar → Admin settings → Plugins 
 
 | Permission | Why |
 |---|---|
-| `members:read` | To look up the clicking person's email address, which Google needs to create the meeting as them |
+| `members:read` | To look up the clicking person's profile (name and language) |
+| `members:email` | To read the clicking person's email address, which Google needs to create the meeting as them |
 
 ## 🎬 Made for these moments
 

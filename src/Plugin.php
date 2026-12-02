@@ -30,6 +30,10 @@ class Plugin
             'en' => 'Google Meet is not set up yet: an admin needs to paste the service account key in the plugin settings.',
             'tr' => 'Google Meet henüz kurulmadı: bir yöneticinin eklenti ayarlarına servis hesabı anahtarını girmesi gerekiyor.',
         ],
+        'no_email' => [
+            'en' => 'Tulpar did not share your email address with the plugin. An admin needs to update the plugin so it has the members:email permission.',
+            'tr' => 'Tulpar e-posta adresinizi eklentiyle paylaşmadı. Bir yöneticinin eklentiyi members:email izniyle güncellemesi gerekiyor.',
+        ],
         'bad_key' => [
             'en' => 'The service account private key could not be read.',
             'tr' => 'Servis hesabının özel anahtarı okunamadı.',
@@ -64,8 +68,13 @@ class Plugin
             throw new \RuntimeException('User not found');
         }
         $this->locale = str_starts_with($user['locale'], 'tr') ? 'tr' : 'en';
+        // Google acts as the person through their email; Tulpar shares it only with members:email
+        $email = $user['email'] ?? null;
+        if (!is_string($email) || $email === '') {
+            throw $this->failure('no_email');
+        }
 
-        $space = $this->call('POST', self::SPACES_URL, $this->accessToken($userId, $user['email']), '{}');
+        $space = $this->call('POST', self::SPACES_URL, $this->accessToken($userId, $email), '{}');
         $uri = $space['meetingUri'] ?? null;
         if (!is_string($uri) || $uri === '') {
             throw $this->failure('meet_failed');

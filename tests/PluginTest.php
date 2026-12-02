@@ -67,7 +67,16 @@ final class PluginTest extends TestCase
         $meet->getInsertContent(self::USER);
     }
 
-    private function context(bool $withKey = true, string $locale = 'en'): FakeContext
+    public function testExplainsAMissingEmailPermission(): void
+    {
+        // Tulpar gives the email only with members:email; without it the field is null
+        $meet = new Plugin($this->context(email: null), $this->google());
+
+        $this->expectExceptionMessage('members:email');
+        $meet->getInsertContent(self::USER);
+    }
+
+    private function context(bool $withKey = true, string $locale = 'en', ?string $email = 'ayse@example.com'): FakeContext
     {
         $settings = [];
         if ($withKey) {
@@ -87,7 +96,7 @@ final class PluginTest extends TestCase
             self::USER => [
                 'id' => self::USER,
                 'displayName' => 'Ayşe',
-                'email' => 'ayse@example.com',
+                'email' => $email,
                 'timezone' => 'Europe/Istanbul',
                 'locale' => $locale,
                 'isDeactivated' => false,
