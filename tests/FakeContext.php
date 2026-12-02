@@ -13,7 +13,7 @@ final class FakeContext implements PluginContext
     public array $data = [];
 
     /**
-     * @param array<string, array{id: string, displayName: string, email: string, timezone: ?string, locale: string, isDeactivated: bool}> $users
+     * @param array<string, array{id: string, displayName: string, email: ?string, timezone: ?string, locale: string, isDeactivated: bool}> $users
      * @param array<string, string> $settings
      */
     public function __construct(
